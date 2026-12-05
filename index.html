@@ -1,1253 +1,798 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Orient Industries — Premium Playing Cards & Flash Cards Manufacturer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --gold: #C9A84C;
-      --gold-light: #E8D5A3;
-      --navy: #0A1628;
-      --navy-light: #132238;
-      --cream: #F5F0E8;
-      --white: #FFFFFF;
-      --text-dark: #1A1A2E;
-      --text-muted: #6B7280;
-    }
-    
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    html { scroll-behavior: smooth; }
-    
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--cream);
-      color: var(--text-dark);
-      overflow-x: hidden;
-    }
-    
-    /* Navigation */
-    .nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      padding: 1rem 4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.4s ease;
-    }
-    
-    .nav.scrolled {
-      background: rgba(10, 22, 40, 0.95);
-      backdrop-filter: blur(20px);
-      padding: 0.8rem 4rem;
-      box-shadow: 0 4px 30px rgba(0,0,0,0.2);
-    }
-    
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 2px;
-      text-decoration: none;
-    }
-    
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-    
-    .nav-links a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      position: relative;
-      padding-bottom: 4px;
-    }
-    
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 2px;
-      background: var(--gold);
-      transition: width 0.3s ease;
-    }
-    
-    .nav-links a:hover::after { width: 100%; }
-    .nav-links a:hover { color: var(--gold); }
-    
-    /* Hero */
-    .hero {
-      min-height: 100vh;
-      background: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 0 4rem;
-    }
-    
-    .hero-bg-pattern {
-      position: absolute;
-      inset: 0;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
-    
-    .hero-content {
-      text-align: center;
-      z-index: 2;
-      max-width: 900px;
-    }
-    
-    .hero-badge {
-      display: inline-block;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 0.5rem 1.5rem;
-      font-size: 0.75rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeInUp 1s ease 0.3s forwards;
-    }
-    
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      font-weight: 900;
-      color: var(--white);
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeInUp 1s ease 0.5s forwards;
-    }
-    
-    .hero h1 span { color: var(--gold); }
-    
-    .hero p {
-      font-size: 1.15rem;
-      color: rgba(255,255,255,0.7);
-      line-height: 1.8;
-      max-width: 600px;
-      margin: 0 auto 2.5rem;
-      opacity: 0;
-      animation: fadeInUp 1s ease 0.7s forwards;
-    }
-    
-    .hero-btns {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeInUp 1s ease 0.9s forwards;
-    }
-    
-    .btn {
-      padding: 1rem 2.5rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 0;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      border: none;
-    }
-    
-    .btn-primary {
-      background: var(--gold);
-      color: var(--navy);
-    }
-    
-    .btn-primary:hover {
-      background: var(--gold-light);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(201,168,76,0.3);
-    }
-    
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 1px solid rgba(255,255,255,0.3);
-    }
-    
-    .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    
-    /* Floating Cards Animation */
-    .floating-cards {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-    
-    .fcard {
-      position: absolute;
-      width: 80px;
-      height: 112px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
-      border: 1px solid rgba(201,168,76,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: var(--gold);
-      opacity: 0.4;
-      animation: floatCard 8s ease-in-out infinite;
-    }
-    
-    .fcard:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
-    .fcard:nth-child(2) { top: 25%; right: 12%; animation-delay: 1.5s; }
-    .fcard:nth-child(3) { top: 60%; left: 8%; animation-delay: 3s; }
-    .fcard:nth-child(4) { top: 70%; right: 15%; animation-delay: 4.5s; }
-    .fcard:nth-child(5) { top: 40%; left: 3%; animation-delay: 2s; }
-    .fcard:nth-child(6) { top: 45%; right: 5%; animation-delay: 5s; }
-    
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-20px) rotate(5deg); }
-    }
-    
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    
-    /* Section Base */
-    section { padding: 6rem 4rem; }
-    
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-    
-    .section-header h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 1rem;
-    }
-    
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.7;
-    }
-    
-    .gold-line {
-      width: 60px;
-      height: 3px;
-      background: var(--gold);
-      margin: 1rem auto 1.5rem;
-    }
-    
-    /* About */
-    .about {
-      background: var(--white);
-      position: relative;
-    }
-    
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      align-items: center;
-    }
-    
-    .about-text h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      color: var(--navy);
-      margin-bottom: 1.5rem;
-    }
-    
-    .about-text p {
-      color: var(--text-muted);
-      line-height: 1.8;
-      margin-bottom: 1.5rem;
-      font-size: 1rem;
-    }
-    
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    
-    .stat-item {
-      text-align: center;
-    }
-    
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-    
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-top: 0.3rem;
-    }
-    
-    .about-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 400px;
-    }
-    
-    .card-stack {
-      position: relative;
-      width: 280px;
-      height: 380px;
-    }
-    
-    .card-stack .card {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: 16px;
-      background: var(--white);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.5s ease;
-      border: 1px solid rgba(201,168,76,0.2);
-      overflow: hidden;
-    }
-    
-    .card-stack .card:nth-child(1) {
-      transform: rotate(-6deg) translate(-10px, -10px);
-      background: linear-gradient(135deg, var(--navy), var(--navy-light));
-    }
-    .card-stack .card:nth-child(2) {
-      transform: rotate(3deg) translate(5px, 5px);
-      background: linear-gradient(135deg, #1a1a2e, #16213e);
-    }
-    .card-stack .card:nth-child(3) {
-      transform: rotate(-2deg) translate(0, 0);
-      background: var(--white);
-    }
-    
-    .card-stack:hover .card:nth-child(1) { transform: rotate(-15deg) translate(-30px, -20px); }
-    .card-stack:hover .card:nth-child(2) { transform: rotate(8deg) translate(20px, 10px); }
-    .card-stack:hover .card:nth-child(3) { transform: rotate(0deg) translate(0, -10px) scale(1.02); }
-    
-    .card-inner {
-      padding: 2rem;
-      text-align: center;
-    }
-    
-    .card-inner .suit {
-      font-size: 3rem;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-    
-    .card-inner h4 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
-    }
-    
-    .card-inner p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    
-    /* Products */
-    .products {
-      background: var(--cream);
-    }
-    
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    .product-card {
-      background: var(--white);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-      transition: all 0.4s ease;
-      cursor: pointer;
-      border: 1px solid rgba(0,0,0,0.04);
-    }
-    
-    .product-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
-    }
-    
-    .product-img {
-      height: 220px;
-      background: linear-gradient(135deg, var(--navy), var(--navy-light));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .product-img::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='2' cy='2' r='2'/%3E%3C/g%3E%3C/svg%3E");
-    }
-    
-    .product-img .icon {
-      font-size: 4rem;
-      z-index: 1;
-    }
-    
-    .product-info {
-      padding: 1.8rem;
-    }
-    
-    .product-info h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      color: var(--navy);
-      margin-bottom: 0.6rem;
-    }
-    
-    .product-info p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-    
-    .product-tag {
-      display: inline-block;
-      background: rgba(201,168,76,0.1);
-      color: var(--gold);
-      padding: 0.3rem 0.8rem;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border-radius: 4px;
-      margin-top: 1rem;
-    }
-    
-    /* Why Choose Us */
-    .why-us {
-      background: var(--navy);
-      color: var(--white);
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .why-us .section-header h2 { color: var(--white); }
-    .why-us .section-header p { color: rgba(255,255,255,0.6); }
-    
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    .feature-box {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(201,168,76,0.15);
-      border-radius: 16px;
-      padding: 2.5rem 2rem;
-      text-align: center;
-      transition: all 0.4s ease;
-    }
-    
-    .feature-box:hover {
-      background: rgba(255,255,255,0.06);
-      border-color: var(--gold);
-      transform: translateY(-5px);
-    }
-    
-    .feature-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: rgba(201,168,76,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.5rem;
-      font-size: 1.5rem;
-      border: 1px solid rgba(201,168,76,0.3);
-    }
-    
-    .feature-box h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      margin-bottom: 0.8rem;
-      color: var(--white);
-    }
-    
-    .feature-box p {
-      color: rgba(255,255,255,0.5);
-      font-size: 0.9rem;
-      line-height: 1.7;
-    }
-    
-    /* Process */
-    .process {
-      background: var(--white);
-    }
-    
-    .process-steps {
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      max-width: 1000px;
-      margin: 0 auto;
-      position: relative;
-    }
-    
-    .process-steps::before {
-      content: '';
-      position: absolute;
-      top: 35px;
-      left: 15%;
-      right: 15%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
-      opacity: 0.3;
-    }
-    
-    .step {
-      flex: 1;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-      padding: 0 1rem;
-    }
-    
-    .step-num {
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      background: var(--white);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.5rem;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--gold);
-      box-shadow: 0 4px 20px rgba(201,168,76,0.2);
-    }
-    
-    .step h4 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
-    }
-    
-    .step p {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      line-height: 1.6;
-    }
-    
-    /* Contact Section */
-    .contact {
-      background: var(--cream);
-    }
-    
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      max-width: 1100px;
-      margin: 0 auto;
-      align-items: start;
-    }
-    
-    .contact-info h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem;
-      color: var(--navy);
-      margin-bottom: 1.5rem;
-    }
-    
-    .contact-info p {
-      color: var(--text-muted);
-      line-height: 1.8;
-      margin-bottom: 2rem;
-    }
-    
-    .contact-detail {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    
-    .contact-detail .icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(201,168,76,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-      border: 1px solid rgba(201,168,76,0.2);
-    }
-    
-    .contact-detail .info h4 {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 0.3rem;
-    }
-    
-    .contact-detail .info a,
-    .contact-detail .info span {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-    
-    .contact-detail .info a:hover {
-      color: var(--gold);
-    }
-    
-    .contact-form {
-      background: var(--white);
-      border-radius: 20px;
-      padding: 2.5rem;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
-      border: 1px solid rgba(0,0,0,0.04);
-    }
-    
-    .contact-form h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: var(--navy);
-      margin-bottom: 1.5rem;
-    }
-    
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
-    
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 0.5rem;
-    }
-    
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      width: 100%;
-      padding: 0.9rem 1rem;
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 8px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      color: var(--text-dark);
-      background: var(--cream);
-      transition: all 0.3s ease;
-    }
-    
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
-      outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
-    }
-    
-    .form-group textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-    
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    
-    /* Footer */
-    .footer {
-      background: #070F1A;
-      color: rgba(255,255,255,0.5);
-      padding: 4rem 4rem 2rem;
-    }
-    
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 3rem;
-      max-width: 1200px;
-      margin: 0 auto 3rem;
-    }
-    
-    .footer-brand h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-    
-    .footer-brand p {
-      font-size: 0.9rem;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-    
-    .footer-col h4 {
-      color: var(--white);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-    
-    .footer-col ul {
-      list-style: none;
-    }
-    
-    .footer-col li {
-      margin-bottom: 0.8rem;
-    }
-    
-    .footer-col a {
-      color: rgba(255,255,255,0.5);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.3s;
-    }
-    
-    .footer-col a:hover { color: var(--gold); }
-    
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 2rem;
-      text-align: center;
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.3);
-    }
-    
-    /* Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.8s ease;
-    }
-    
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    
-    /* Mobile */
-    @media (max-width: 900px) {
-      .nav { padding: 1rem 1.5rem; }
-      .nav.scrolled { padding: 0.8rem 1.5rem; }
-      .nav-links { display: none; }
-      section { padding: 4rem 1.5rem; }
-      .about-grid { grid-template-columns: 1fr; }
-      .about-stats { grid-template-columns: 1fr; gap: 1.5rem; }
-      .process-steps { flex-direction: column; gap: 2rem; }
-      .process-steps::before { display: none; }
-      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .hero { padding: 0 1.5rem; }
-      .fcard { display: none; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-    }
-    
-    @media (max-width: 600px) {
-      .contact-form { padding: 1.5rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Orient Industries — Premium Playing Cards & Flash Cards Manufacturer | Export to USA, Europe & UK</title>
+
+<!-- ===================== SEO: core meta ===================== -->
+<meta name="description" content="The Orient Industries is a 75+ year Sivakasi, India manufacturer of premium custom playing cards & educational flash cards. ISO 9001:2015 certified. Exporting wholesale to the USA, Europe, UK & worldwide since 1967. Request a quote today.">
+<meta name="keywords" content="playing card manufacturer India, custom playing cards exporter, wholesale playing cards USA, playing card supplier Europe, playing card manufacturer UK, flash card manufacturer India, private label playing cards, Sivakasi printing company, educational flash cards exporter">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="The Orient Industries">
+<link rel="canonical" href="https://www.theorientindustries.com/">
+
+<!-- ===================== SEO: Open Graph / social ===================== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Orient Industries">
+<meta property="og:title" content="The Orient Industries — Premium Playing Cards & Flash Cards Manufacturer">
+<meta property="og:description" content="Since 1948. ISO 9001:2015 certified manufacturer of custom playing cards & educational flash cards in Sivakasi, India — exporting to the USA, Europe, UK & worldwide.">
+<meta property="og:url" content="https://www.theorientindustries.com/">
+<meta property="og:image" content="images/hero-cards.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Orient Industries — Premium Playing Cards & Flash Cards Manufacturer">
+<meta name="twitter:description" content="75+ years of craftsmanship. ISO 9001:2015 certified. Exporting custom playing cards & flash cards to the USA, Europe, UK & worldwide.">
+<meta name="twitter:image" content="images/hero-cards.jpg">
+
+<!-- ===================== Favicon (inline gold monogram, no external file needed) ===================== -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230A1628'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23C9A84C' text-anchor='middle'%3EOI%3C/text%3E%3C/svg%3E">
+
+<!-- ===================== Structured data: Organization + FAQ ===================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.theorientindustries.com/#organization",
+  "name": "The Orient Industries",
+  "alternateName": "Orient Industries Playing Cards",
+  "url": "https://www.theorientindustries.com/",
+  "logo": "https://www.theorientindustries.com/favicon.svg",
+  "description": "Manufacturer and exporter of premium custom playing cards and educational flash cards, based in Sivakasi, Tamil Nadu, India. A sister concern of Orient Color Art Printers Pvt. Ltd.",
+  "foundingDate": "1948",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "414 Mundaga Nadar Street, Opposite to State Bank Town Branch",
+    "addressLocality": "Sivakasi",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "626123",
+    "addressCountry": "IN"
+  },
+  "email": "playingcards@theorient.in",
+  "telephone": "+91-94432-20449",
+  "sameAs": ["https://www.theorient.in"],
+  "areaServed": ["IN","US","GB","DE","FR","Europe","AE","Worldwide"],
+  "makesOffer": [
+    {"@type":"Offer","itemOffered":{"@type":"Product","name":"Custom Playing Cards"}},
+    {"@type":"Offer","itemOffered":{"@type":"Product","name":"Educational Flash Cards"}},
+    {"@type":"Offer","itemOffered":{"@type":"Product","name":"Trading & Game Cards"}},
+    {"@type":"Offer","itemOffered":{"@type":"Product","name":"Promotional Card Decks"}},
+    {"@type":"Offer","itemOffered":{"@type":"Product","name":"Custom Packaging"}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Do you export playing cards and flash cards to the USA, UK and Europe?",
+     "acceptedAnswer":{"@type":"Answer","text":"Yes. We have been exporting playing cards and related print products since 1967, with decades of experience shipping to the USA, Europe, the UK, the Middle East and Southeast Asia. Our team handles export documentation end to end."}},
+    {"@type":"Question","name":"What is your minimum order quantity (MOQ) for custom playing cards?",
+     "acceptedAnswer":{"@type":"Answer","text":"MOQ varies by product, card stock and finish. Share your specifications and target quantity and we will come back with a tailored quotation."}},
+    {"@type":"Question","name":"Can you manufacture fully custom, private-label playing cards with our own artwork?",
+     "acceptedAnswer":{"@type":"Answer","text":"Yes. We print full CMYK custom artwork on poker-size or bridge-size stock, with options such as gold foil stamping, linen finish, plastic coating and custom tuck-box or rigid-box packaging."}},
+    {"@type":"Question","name":"Do you provide a proof before full production?",
+     "acceptedAnswer":{"@type":"Answer","text":"Yes. Every order goes through a digital or physical print proof for your approval before we begin full production, so you see exactly what you are getting."}},
+    {"@type":"Question","name":"Are your children's flash cards safe for international markets?",
+     "acceptedAnswer":{"@type":"Answer","text":"Our children's flash cards are produced on durable, non-toxic card stock with rounded safety corners. If your market requires a specific toy-safety standard (such as EN71 for Europe or ASTM F963 for the USA), tell us when you enquire and we will confirm what we can support for that order."}},
+    {"@type":"Question","name":"Is The Orient Industries ISO certified?",
+     "acceptedAnswer":{"@type":"Answer","text":"Yes, we are ISO 9001:2015 certified, with quality checks at every stage of production across our two Sivakasi manufacturing plants."}}
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --navy: #0A1628;
+    --navy-light: #132238;
+    --cream: #F5F0E8;
+    --white: #FFFFFF;
+    --text-dark: #1A1A2E;
+    --text-muted: #6B7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+  img { display:block; max-width:100%; }
+  .icon-svg { width:1em; height:1em; display:inline-block; vertical-align:-0.125em; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* Navigation */
+  .nav { position: fixed; top:0; left:0; right:0; z-index:1000; padding:1rem 4rem; display:flex; justify-content:space-between; align-items:center; transition:all .4s ease; }
+  .nav.scrolled { background: rgba(10,22,40,0.95); backdrop-filter: blur(20px); padding:0.8rem 4rem; box-shadow:0 4px 30px rgba(0,0,0,0.2); }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:var(--gold); letter-spacing:2px; text-decoration:none; }
+  .nav-links { display:flex; gap:2.2rem; list-style:none; align-items:center; }
+  .nav-links a { color:var(--white); text-decoration:none; font-size:0.85rem; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; position:relative; padding-bottom:4px; }
+  .nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--gold); transition:width .3s ease; }
+  .nav-links a:hover::after { width:100%; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-cta { background:var(--gold); color:var(--navy)!important; padding:0.55rem 1.3rem; border-radius:2px; font-weight:600; }
+  .nav-cta::after{display:none}
+  .nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;z-index:1100}
+  .nav-burger span{width:26px;height:2px;background:var(--white);display:block;transition:all .3s}
+  .nav.scrolled .nav-burger span{background:var(--white)}
+
+  /* Hero */
+  .hero { min-height:100vh; background:var(--navy); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:0 4rem; }
+  .hero-photo{position:absolute;inset:0;}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) contrast(1.05) brightness(.55);}
+  .hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,.75),rgba(10,22,40,.88) 55%,var(--navy) 96%),radial-gradient(ellipse at 50% 35%,rgba(201,168,76,.10),transparent 60%);}
+  .hero-bg-pattern { position:absolute; inset:0; opacity:0.05; background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-content { text-align:center; z-index:2; max-width:900px; position:relative; }
+  .hero-badge { display:inline-block; border:1px solid var(--gold); color:var(--gold); padding:0.5rem 1.5rem; font-size:0.75rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:2rem; opacity:0; animation:fadeInUp 1s ease .3s forwards; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,6vw,5rem); font-weight:900; color:var(--white); line-height:1.1; margin-bottom:1.5rem; opacity:0; animation:fadeInUp 1s ease .5s forwards; }
+  .hero h1 span { color:var(--gold); }
+  .hero p { font-size:1.15rem; color:rgba(255,255,255,0.75); line-height:1.8; max-width:640px; margin:0 auto 2.5rem; opacity:0; animation:fadeInUp 1s ease .7s forwards; }
+  .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; opacity:0; animation:fadeInUp 1s ease .9s forwards; }
+  .btn { padding:1rem 2.5rem; font-size:0.85rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; text-decoration:none; border-radius:0; cursor:pointer; transition:all .3s ease; border:none; display:inline-block; }
+  .btn-primary { background:var(--gold); color:var(--navy); }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 10px 30px rgba(201,168,76,0.3); }
+  .btn-outline { background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.3); }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+  .hero-trust{display:flex;gap:2.2rem;justify-content:center;margin-top:3rem;flex-wrap:wrap;opacity:0;animation:fadeInUp 1s ease 1.1s forwards;}
+  .hero-trust span{color:rgba(255,255,255,.55);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
+  .hero-trust .icon-svg{color:var(--gold)}
+
+  /* Floating suit cards */
+  .floating-cards { position:absolute; inset:0; pointer-events:none; z-index:1; }
+  .fcard { position:absolute; width:76px; height:106px; border-radius:8px; background:linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05)); border:1px solid rgba(201,168,76,0.25); display:flex; align-items:center; justify-content:center; color:var(--gold); opacity:.5; animation:floatCard 8s ease-in-out infinite; backdrop-filter:blur(2px); }
+  .fcard .icon-svg{width:1.8rem;height:1.8rem;stroke-width:1.3}
+  .fcard.letter{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700}
+  .fcard:nth-child(1){top:15%;left:9%;animation-delay:0s;}
+  .fcard:nth-child(2){top:25%;right:11%;animation-delay:1.5s;}
+  .fcard:nth-child(3){top:60%;left:7%;animation-delay:3s;}
+  .fcard:nth-child(4){top:70%;right:14%;animation-delay:4.5s;}
+  .fcard:nth-child(5){top:40%;left:2%;animation-delay:2s;}
+  .fcard:nth-child(6){top:45%;right:4%;animation-delay:5s;}
+  @keyframes floatCard { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-20px) rotate(5deg);} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+
+  section { padding:6rem 4rem; }
+  .section-header { text-align:center; margin-bottom:4rem; }
+  .eyebrow{display:block;color:var(--gold);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:.8rem;}
+  .section-header h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700; color:var(--navy); margin-bottom:1rem; }
+  .section-header p { color:var(--text-muted); font-size:1.05rem; max-width:640px; margin:0 auto; line-height:1.7; }
+  .why-us .eyebrow, .why-us .section-header h2 { color: var(--white); }
+  .why-us .eyebrow{color:var(--gold)}
+  .export-sec .eyebrow, .export-sec .section-header h2 { color: var(--white); }
+  .gold-line { width:60px; height:3px; background:var(--gold); margin:1rem auto 1.5rem; }
+
+  /* About */
+  .about { background:var(--white); position:relative; }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; max-width:1200px; margin:0 auto; align-items:center; }
+  .about-text h3 { font-family:'Playfair Display',serif; font-size:2rem; color:var(--navy); margin-bottom:1.5rem; }
+  .about-text p { color:var(--text-muted); line-height:1.8; margin-bottom:1.5rem; font-size:1rem; }
+  .about-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:2rem; }
+  .stat-item { text-align:center; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:var(--gold); }
+  .stat-label { font-size:0.8rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:0.3rem; }
+  .about-visual { position:relative; display:flex; justify-content:center; align-items:center; min-height:440px; }
+  .about-photo-frame{position:absolute;width:90%;height:92%;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(10,22,40,.25);}
+  .about-photo-frame img{width:100%;height:100%;object-fit:cover;}
+  .about-photo-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(145deg,rgba(10,22,40,.55),rgba(201,168,76,.18) 70%);mix-blend-mode:multiply;}
+  .card-stack { position:relative; width:260px; height:350px; z-index:2; }
+  .card-stack .card { position:absolute; width:100%; height:100%; border-radius:16px; background:var(--white); box-shadow:0 20px 60px rgba(0,0,0,0.25); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:all .5s ease; border:1px solid rgba(201,168,76,0.2); overflow:hidden; }
+  .card-stack .card:nth-child(1){transform:rotate(-6deg) translate(-10px,80px);background:linear-gradient(135deg,var(--navy),var(--navy-light));}
+  .card-stack .card:nth-child(2){transform:rotate(3deg) translate(5px,85px);background:linear-gradient(135deg,#1a1a2e,#16213e);}
+  .card-stack .card:nth-child(3){transform:rotate(-2deg) translate(0,90px);background:var(--white);}
+  .card-stack:hover .card:nth-child(1){transform:rotate(-15deg) translate(-30px,70px);}
+  .card-stack:hover .card:nth-child(2){transform:rotate(8deg) translate(20px,80px);}
+  .card-stack:hover .card:nth-child(3){transform:rotate(0deg) translate(0,80px) scale(1.02);}
+  .card-inner { padding:1.6rem; text-align:center; }
+  .card-inner .suit .icon-svg{width:2.4rem;height:2.4rem;color:var(--gold);margin-bottom:.6rem;}
+  .card-inner h4 { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--navy); margin-bottom:0.4rem; }
+  .card-inner p { font-size:0.82rem; color:var(--text-muted); }
+
+  /* Products */
+  .products { background:var(--cream); }
+  .products-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; max-width:1200px; margin:0 auto; }
+  .product-card { background:var(--white); border-radius:16px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:all .4s ease; border:1px solid rgba(0,0,0,0.04); }
+  .product-card:hover { transform:translateY(-8px); box-shadow:0 24px 55px rgba(10,22,40,0.16); }
+  .product-img { height:220px; position:relative; overflow:hidden; background:var(--navy); }
+  .product-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .product-card:hover .product-img img{transform:scale(1.07);}
+  .product-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,.15),rgba(10,22,40,.75));}
+  .product-badge{position:absolute;bottom:14px;left:14px;width:44px;height:44px;border-radius:50%;background:rgba(10,22,40,.55);border:1px solid rgba(201,168,76,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:2;}
+  .product-badge .icon-svg{color:var(--gold);width:1.3rem;height:1.3rem;}
+  .product-info { padding:1.8rem; }
+  .product-info h3 { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--navy); margin-bottom:0.6rem; }
+  .product-info p { color:var(--text-muted); font-size:0.9rem; line-height:1.6; }
+  .product-tag { display:inline-block; background:rgba(201,168,76,0.12); color:#9c7d2f; padding:0.3rem 0.8rem; font-size:0.7rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; border-radius:4px; margin-top:1rem; }
+
+  /* Why Choose Us */
+  .why-us { background:var(--navy); color:var(--white); position:relative; overflow:hidden; }
+  .why-us-bg{position:absolute;inset:0;z-index:0;}
+  .why-us-bg img{width:100%;height:100%;object-fit:cover;opacity:.16;filter:grayscale(1);}
+  .why-us-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--navy),rgba(10,22,40,.85) 50%,var(--navy));}
+  .why-us .section-header, .why-us .features-grid{position:relative;z-index:1;}
+  .why-us .section-header p { color:rgba(255,255,255,0.65); }
+  .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; max-width:1200px; margin:0 auto; }
+  .feature-box { background:rgba(255,255,255,0.03); border:1px solid rgba(201,168,76,0.15); border-radius:16px; padding:2.5rem 2rem; text-align:center; transition:all .4s ease; }
+  .feature-box:hover { background:rgba(255,255,255,0.06); border-color:var(--gold); transform:translateY(-5px); }
+  .feature-icon { width:60px; height:60px; border-radius:50%; background:rgba(201,168,76,0.1); display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; border:1px solid rgba(201,168,76,0.3); }
+  .feature-icon .icon-svg{width:1.6rem;height:1.6rem;color:var(--gold);}
+  .feature-box h3 { font-family:'Playfair Display',serif; font-size:1.15rem; margin-bottom:0.8rem; color:var(--white); }
+  .feature-box p { color:rgba(255,255,255,0.55); font-size:0.9rem; line-height:1.7; }
+
+  /* Export section (NEW) */
+  .export-sec{background:var(--navy-light);position:relative;overflow:hidden;color:var(--white);}
+  .export-photo{position:absolute;inset:0;z-index:0;}
+  .export-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3);}
+  .export-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,22,40,.95) 38%,rgba(10,22,40,.55));}
+  .export-sec .section-header p{color:rgba(255,255,255,.65)}
+  .export-wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;}
+  .export-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.6rem;margin-top:1rem;}
+  .export-card{border:1px solid rgba(201,168,76,.25);border-radius:14px;padding:1.8rem 1.6rem;background:rgba(255,255,255,.03);}
+  .export-card h4{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:1.1rem;margin-bottom:.6rem;display:flex;align-items:center;gap:.6rem;}
+  .export-card h4 .icon-svg{color:var(--gold);width:1.3rem;height:1.3rem;}
+  .export-card p{color:rgba(255,255,255,.65);font-size:.88rem;line-height:1.6;}
+  .export-badges{display:flex;gap:2.5rem;flex-wrap:wrap;justify-content:center;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.1);}
+  .export-badge{display:flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.7);font-size:.82rem;letter-spacing:.5px;}
+  .export-badge .icon-svg{color:var(--gold);width:1.3rem;height:1.3rem;}
+
+  /* Process */
+  .process { background:var(--white); }
+  .process-steps { display:flex; justify-content:center; gap:0; max-width:1050px; margin:0 auto; position:relative; }
+  .process-steps::before { content:''; position:absolute; top:35px; left:15%; right:15%; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold)); opacity:0.3; }
+  .step { flex:1; text-align:center; position:relative; z-index:1; padding:0 1rem; }
+  .step-num { width:70px; height:70px; border-radius:50%; background:var(--white); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--gold); box-shadow:0 4px 20px rgba(201,168,76,0.2); }
+  .step h4 { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--navy); margin-bottom:0.5rem; }
+  .step p { color:var(--text-muted); font-size:0.85rem; line-height:1.6; }
+
+  /* FAQ (NEW) */
+  .faq{background:var(--cream);}
+  .faq-list{max-width:820px;margin:0 auto;}
+  .faq-item{border-bottom:1px solid rgba(10,22,40,.1);}
+  .faq-q{width:100%;text-align:left;background:none;border:none;padding:1.4rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:var(--navy);}
+  .faq-q .icon-svg{color:var(--gold);width:1.1rem;height:1.1rem;flex-shrink:0;transition:transform .3s ease;}
+  .faq-item.open .faq-q .icon-svg{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-a p{color:var(--text-muted);font-size:.92rem;line-height:1.7;padding-bottom:1.4rem;max-width:720px;}
+
+  /* Contact Section */
+  .contact { background:var(--white); }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; max-width:1100px; margin:0 auto; align-items:start; }
+  .contact-info h3 { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--navy); margin-bottom:1.5rem; }
+  .contact-info p { color:var(--text-muted); line-height:1.8; margin-bottom:2rem; }
+  .contact-detail { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; }
+  .contact-detail .icon { width:48px; height:48px; border-radius:12px; background:rgba(201,168,76,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid rgba(201,168,76,0.2); }
+  .contact-detail .icon .icon-svg{width:1.3rem;height:1.3rem;color:var(--gold);}
+  .contact-detail .info h4 { font-size:0.85rem; font-weight:600; color:var(--navy); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.3rem; }
+  .contact-detail .info a, .contact-detail .info span { color:var(--text-muted); text-decoration:none; font-size:0.95rem; line-height:1.6; }
+  .contact-detail .info a:hover { color:var(--gold); }
+  .contact-form { background:var(--cream); border-radius:20px; padding:2.5rem; box-shadow:0 10px 40px rgba(0,0,0,0.06); border:1px solid rgba(0,0,0,0.04); }
+  .contact-form h3 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--navy); margin-bottom:1.5rem; }
+  .form-group { margin-bottom:1.2rem; }
+  .form-group label { display:block; font-size:0.8rem; font-weight:600; color:var(--navy); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem; }
+  .form-group input, .form-group textarea, .form-group select { width:100%; padding:0.9rem 1rem; border:1px solid rgba(0,0,0,0.1); border-radius:8px; font-family:'Inter',sans-serif; font-size:0.95rem; color:var(--text-dark); background:var(--white); transition:all .3s ease; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,168,76,0.12); }
+  .form-group textarea { min-height:120px; resize:vertical; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+  /* Footer */
+  .footer { background:#070F1A; color:rgba(255,255,255,0.5); padding:4rem 4rem 2rem; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; max-width:1200px; margin:0 auto 3rem; }
+  .footer-brand h3 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold); margin-bottom:1rem; }
+  .footer-brand p { font-size:0.9rem; line-height:1.7; margin-bottom:1.5rem; }
+  .footer-contact-line{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:.5rem;}
+  .footer-contact-line .icon-svg{color:var(--gold);width:.95rem;height:.95rem;flex-shrink:0;}
+  .footer-contact-line a{color:rgba(255,255,255,.45);text-decoration:none;}
+  .footer-contact-line a:hover{color:var(--gold);}
+  .footer-col h4 { color:var(--white); font-size:0.85rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:1.5rem; }
+  .footer-col ul { list-style:none; }
+  .footer-col li { margin-bottom:0.8rem; }
+  .footer-col a { color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem; transition:color .3s; }
+  .footer-col a:hover { color:var(--gold); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding-top:2rem; text-align:center; font-size:0.8rem; color:rgba(255,255,255,0.3); }
+
+  /* Floating WhatsApp/contact button */
+  .float-chat{position:fixed;bottom:28px;right:28px;z-index:900;width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3);text-decoration:none;transition:transform .3s ease;}
+  .float-chat:hover{transform:scale(1.08);}
+  .float-chat .icon-svg{width:1.6rem;height:1.6rem;stroke-width:1.8;}
+
+  .reveal { opacity:0; transform:translateY(40px); transition:all .8s ease; }
+  .reveal.active { opacity:1; transform:translateY(0); }
+
+  @media (max-width:900px) {
+    .nav { padding:1rem 1.5rem; }
+    .nav.scrolled { padding:0.8rem 1.5rem; }
+    .nav-links{position:fixed;top:0;right:0;height:100vh;width:min(78vw,320px);background:rgba(10,22,40,.98);backdrop-filter:blur(20px);flex-direction:column;justify-content:center;align-items:flex-start;gap:2rem;padding:2rem 2.5rem;transform:translateX(100%);transition:transform .35s ease;}
+    .nav-links.open{transform:translateX(0);}
+    .nav-burger{display:flex;}
+    section { padding:4rem 1.5rem; }
+    .about-grid { grid-template-columns:1fr; }
+    .about-stats { grid-template-columns:1fr; gap:1.5rem; }
+    .about-visual{min-height:360px;margin-top:1rem;}
+    .process-steps { flex-direction:column; gap:2rem; }
+    .process-steps::before { display:none; }
+    .footer-grid { grid-template-columns:1fr; gap:2rem; }
+    .hero { padding:0 1.5rem; }
+    .fcard { display:none; }
+    .hero-trust{gap:1.2rem;}
+    .contact-grid { grid-template-columns:1fr; }
+    .form-row { grid-template-columns:1fr; }
+    .export-badges{gap:1.4rem;}
+  }
+  @media (max-width:600px) { .contact-form { padding:1.5rem; } }
+</style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav class="nav" id="navbar">
-    <a href="#" class="nav-logo">THE ORIENT INDUSTRIES</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#products">Products</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<!-- ============ Icon library (hidden, referenced via <use>) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-spade" viewBox="0 0 24 24"><path d="M12 2c-3 4-8 7-8 11a5 5 0 0 0 8.5 3.6C12.2 18.4 12 20 9 22h6c-3-2-3.2-3.6-3.5-5.4A5 5 0 0 0 20 13c0-4-5-7-8-11Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.5 8 2.4 4 6.3 4 9 4 11 6 12 7.6 13 6 15 4 17.7 4c3.9 0 5.8 4 4.3 7.7C19.5 16.4 12 21 12 21Z"/></symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 2 20 12 12 22 4 12Z"/></symbol>
+    <symbol id="i-club" viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 2.4 7.2A4 4 0 1 1 18 17a4.4 4.4 0 0 1-2.6-.9c.4 1.8.9 3 2.6 4.9H9c1.7-1.9 2.2-3.1 2.6-4.9A4.4 4.4 0 0 1 9 17a4 4 0 1 1 3.6-6.8A4 4 0 0 1 12 3Z"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V7l6 4v10H3Z"/><path d="M6 21v-4M11 21v-4M16 21v-4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9Z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 1.8-2-.1-.6-.5-1-.5-1.6 0-.8.6-1.4 1.4-1.4H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 18v2h2c8 0 14-6 14-14Z"/><path d="M6 20C9 14 13 10 19 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-landline" viewBox="0 0 24 24"><path d="M5 4h4l1.5 4L8 10a9 9 0 0 0 6 6l2-2.5 4 1.5v4c-9 1-16-6-15-15Z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M9 16h2M13 16h2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0Z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12"/><path d="M3 9h18v4H3zM12 9v12M12 9c-1.2-3-3-5-5-5-1.3 0-2 1-2 2 0 2 2.5 3 7 3Zm0 0c1.2-3 3-5 5-5 1.3 0 2 1 2 2 0 2-2.5 3-7 3Z"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 20c0-4 3-7 7-7s7 3 7 7"/><path d="M9 20c.5-2 1.5-3 3-3s2.5 1 3 3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8 12 3l9 5-9 5-9-5Z"/><path d="M3 8v9l9 5 9-5V8"/><path d="M12 13v9"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="15" rx="1.5" transform="rotate(-8 3 7)"/><rect x="8" y="4" width="12" height="15" rx="1.5"/></symbol>
+    <symbol id="i-container" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 7v10M11 7v10M16 7v10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-3-6.2L21 4l-1.3 4A8 8 0 0 1 21 12Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+  </defs>
+</svg>
 
-  <!-- Hero -->
-  <section class="hero" id="home">
-    <div class="hero-bg-pattern"></div>
-    <div class="floating-cards">
-      <div class="fcard">♠</div>
-      <div class="fcard">♥</div>
-      <div class="fcard">♦</div>
-      <div class="fcard">♣</div>
-      <div class="fcard">A</div>
-      <div class="fcard">K</div>
+<!-- Navigation -->
+<nav class="nav" id="navbar">
+  <a href="#" class="nav-logo">THE ORIENT INDUSTRIES</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#export">Export</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-photo">
+    <img src="images/hero-cards.jpg"
+         alt="Hand of premium playing cards fanned out in sepia tone against a dark background"
+         width="1600" height="1000" loading="eager" fetchpriority="high">
+  </div>
+  <div class="hero-bg-pattern"></div>
+  <div class="floating-cards">
+    <div class="fcard"><svg class="icon-svg"><use href="#i-spade"/></svg></div>
+    <div class="fcard"><svg class="icon-svg"><use href="#i-heart"/></svg></div>
+    <div class="fcard"><svg class="icon-svg"><use href="#i-diamond"/></svg></div>
+    <div class="fcard"><svg class="icon-svg"><use href="#i-club"/></svg></div>
+    <div class="fcard letter">A</div>
+    <div class="fcard letter">K</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Est. 1948 — Sivakasi, India</div>
+    <h1>Premium <span>Playing Cards</span><br>&amp; Flash Cards Manufacturer</h1>
+    <p>India's trusted name in custom card manufacturing since 1948. From educational flash cards to luxury playing cards — crafted with precision, printed with passion, exported to the USA, Europe and the UK.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn btn-primary">Explore Products</a>
+      <a href="#contact" class="btn btn-outline">Get a Quote</a>
     </div>
-    <div class="hero-content">
-      <div class="hero-badge">Est. 1948 — Sivakasi, India</div>
-      <h1>Premium <span>Playing Cards</span><br>& Flash Cards Manufacturer</h1>
-      <p>India's trusted name in custom card manufacturing since 1948. From educational flash cards to luxury playing cards — crafted with precision, printed with passion.</p>
-      <div class="hero-btns">
-        <a href="#products" class="btn btn-primary">Explore Products</a>
-        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+    <div class="hero-trust">
+      <span><svg class="icon-svg"><use href="#i-shield"/></svg> ISO 9001:2015 Certified</span>
+      <span><svg class="icon-svg"><use href="#i-globe"/></svg> Exporting Since 1967</span>
+      <span><svg class="icon-svg"><use href="#i-factory"/></svg> 2 Production Plants</span>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="section-header reveal">
+    <span class="eyebrow">Our Legacy</span>
+    <h2>Our Legacy</h2>
+    <div class="gold-line"></div>
+    <p>A sister concern of Orient Color Art Printers Pvt. Ltd., carrying forward a 75+ year tradition of printing excellence from Sivakasi, India's printing capital.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h3>Decades of Craftsmanship, Modern Precision</h3>
+      <p><strong>The Orient Industries</strong> is a proud sister concern of <strong>Orient Color Art Printers Private Limited</strong>, one of India's most respected printing houses since 1948. We brought playing card technology from Germany to South India in 1967 — and we haven't stopped innovating since.</p>
+      <p>Today, we specialize in manufacturing premium <strong>playing cards</strong> and <strong>educational flash cards</strong> for domestic and international markets. Our state-of-the-art facility in Sivakasi combines decades of craftsmanship with cutting-edge printing technology.</p>
+      <div class="about-stats">
+        <div class="stat-item"><div class="stat-num">75+</div><div class="stat-label">Years Legacy</div></div>
+        <div class="stat-item"><div class="stat-num">ISO</div><div class="stat-label">Certified</div></div>
+        <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Production Plants</div></div>
       </div>
     </div>
-  </section>
 
-  <!-- About -->
-  <section class="about" id="about">
+    <div class="about-visual reveal">
+      <div class="about-photo-frame">
+        <img src="images/gold-foil.jpg"
+             alt="Gold foil stamping machine used in premium playing card finishing" loading="lazy" width="900" height="900">
+      </div>
+      <div class="card-stack">
+        <div class="card"><div class="card-inner"><div class="suit"><svg class="icon-svg"><use href="#i-spade"/></svg></div><h4 style="color:var(--gold-light)">Premium Quality</h4><p style="color:rgba(255,255,255,0.65)">German-grade card stock</p></div></div>
+        <div class="card"><div class="card-inner"><div class="suit"><svg class="icon-svg"><use href="#i-heart"/></svg></div><h4 style="color:var(--gold-light)">Custom Designs</h4><p style="color:rgba(255,255,255,0.65)">Full CMYK color printing</p></div></div>
+        <div class="card"><div class="card-inner"><div class="suit"><svg class="icon-svg"><use href="#i-diamond"/></svg></div><h4>Global Export</h4><p>Shipped worldwide since 1967</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <div class="section-header reveal">
+    <span class="eyebrow">What We Manufacture</span>
+    <h2>Our Products</h2>
+    <div class="gold-line"></div>
+    <p>From custom playing cards to educational flash cards — every deck is printed to perfection.</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="images/prod-playingcards.jpg" alt="Premium custom playing cards fanned out" loading="lazy" width="600" height="440">
+        <div class="product-badge"><svg class="icon-svg"><use href="#i-spade"/></svg></div>
+      </div>
+      <div class="product-info">
+        <h3>Custom Playing Cards</h3>
+        <p>Premium poker-size and bridge-size playing cards with custom artwork, gold foil stamping, linen finish, and plastic coating options.</p>
+        <span class="product-tag">B2B / Wholesale</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="images/prod-flashcards.jpg" alt="Child learning with colorful educational flash cards" loading="lazy" width="600" height="440">
+        <div class="product-badge"><svg class="icon-svg"><use href="#i-book"/></svg></div>
+      </div>
+      <div class="product-info">
+        <h3>Educational Flash Cards</h3>
+        <p>High-quality learning cards for schools, publishers, and ed-tech companies. Available in custom sizes with ring holes and packaging.</p>
+        <span class="product-tag">Education</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="images/prod-gamecards.jpg" alt="Tarot and specialty trading card spread" loading="lazy" width="600" height="440">
+        <div class="product-badge"><svg class="icon-svg"><use href="#i-cards"/></svg></div>
+      </div>
+      <div class="product-info">
+        <h3>Trading &amp; Game Cards</h3>
+        <p>Custom TCG cards, oracle decks, tarot cards, and board game components with specialty finishes and rigid box packaging.</p>
+        <span class="product-tag">Gaming</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="images/prod-promo.jpg" alt="Elegant black and gold branded playing card deck" loading="lazy" width="600" height="440">
+        <div class="product-badge"><svg class="icon-svg"><use href="#i-gift"/></svg></div>
+      </div>
+      <div class="product-info">
+        <h3>Promotional Card Decks</h3>
+        <p>Branded playing cards for corporate gifting, hotels, casinos, and marketing campaigns with custom tuck boxes.</p>
+        <span class="product-tag">Corporate</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="images/prod-kids.jpg" alt="Parent and child using durable children's learning cards" loading="lazy" width="600" height="440">
+        <div class="product-badge"><svg class="icon-svg"><use href="#i-baby"/></svg></div>
+      </div>
+      <div class="product-info">
+        <h3>Children's Learning Cards</h3>
+        <p>Colorful, durable flash cards for early learning — alphabets, numbers, animals, and more with rounded corners for safety.</p>
+        <span class="product-tag">Kids</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">
+        <img src="images/prod-packaging.jpg" alt="Premium ribbon-tied gift packaging box" loading="lazy" width="600" height="440">
+        <div class="product-badge"><svg class="icon-svg"><use href="#i-box"/></svg></div>
+      </div>
+      <div class="product-info">
+        <h3>Custom Packaging</h3>
+        <p>Premium tuck boxes, rigid game boxes, foil wraps, and shrink packaging to complete your card product line.</p>
+        <span class="product-tag">Packaging</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-us" id="why-us">
+  <div class="why-us-bg">
+    <img src="images/whyus-printing.jpg" alt="Modern offset printing facility floor" loading="lazy" width="1600" height="900">
+  </div>
+  <div class="section-header reveal">
+    <span class="eyebrow">Why Manufacturers &amp; Brands Choose Us</span>
+    <h2>Why Choose The Orient</h2>
+    <div class="gold-line"></div>
+    <p>Decades of trust, modern infrastructure, and an unwavering commitment to quality.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-box reveal">
+      <div class="feature-icon"><svg class="icon-svg"><use href="#i-factory"/></svg></div>
+      <h3>State-of-the-Art Plant</h3>
+      <p>Two fully equipped production facilities in Sivakasi with automatic cutting, folding, and packaging machines.</p>
+    </div>
+    <div class="feature-box reveal">
+      <div class="feature-icon"><svg class="icon-svg"><use href="#i-shield"/></svg></div>
+      <h3>ISO Certified</h3>
+      <p>ISO 9001:2015 certified with strict quality control at every stage of production.</p>
+    </div>
+    <div class="feature-box reveal">
+      <div class="feature-icon"><svg class="icon-svg"><use href="#i-globe"/></svg></div>
+      <h3>Global Export Ready</h3>
+      <p>Decades of export experience to USA, Europe, Middle East, and Southeast Asia.</p>
+    </div>
+    <div class="feature-box reveal">
+      <div class="feature-icon"><svg class="icon-svg"><use href="#i-bolt"/></svg></div>
+      <h3>Fast Turnaround</h3>
+      <p>Quick production cycles with dedicated project managers from artwork to delivery.</p>
+    </div>
+    <div class="feature-box reveal">
+      <div class="feature-icon"><svg class="icon-svg"><use href="#i-palette"/></svg></div>
+      <h3>Custom Everything</h3>
+      <p>Any size, any finish, any quantity. From 300gsm to 350gsm, matte to gloss, round corners to custom shapes.</p>
+    </div>
+    <div class="feature-box reveal">
+      <div class="feature-icon"><svg class="icon-svg"><use href="#i-leaf"/></svg></div>
+      <h3>Sustainable Printing</h3>
+      <p>180 KW solar power plant installed in 2025. Eco-conscious manufacturing with reduced carbon footprint.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Export (NEW) -->
+<section class="export-sec" id="export">
+  <div class="export-photo">
+    <img src="images/export-ship.jpg" alt="Container cargo ship leaving port for global export" loading="lazy" width="1600" height="900">
+  </div>
+  <div class="export-wrap">
     <div class="section-header reveal">
-      <h2>Our Legacy</h2>
+      <span class="eyebrow">Global Reach</span>
+      <h2>Exporting to the USA, Europe &amp; UK</h2>
       <div class="gold-line"></div>
-      <p>A sister concern of Orient Color Art Printers Pvt. Ltd., carrying forward a 75+ year tradition of printing excellence from Sivakasi, India's printing capital.</p>
+      <p>Since bringing playing-card technology from Germany to India in 1967, we've shipped custom decks and flash cards to importers, distributors and brands across three continents.</p>
     </div>
-    
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <h3>Decades of Craftsmanship, Modern Precision</h3>
-        <p><strong>The Orient Industries</strong> is a proud sister concern of <strong>Orient Color Art Printers Private Limited</strong>, one of India's most respected printing houses since 1948. We brought playing card technology from Germany to South India in 1967 — and we haven't stopped innovating since.</p>
-        <p>Today, we specialize in manufacturing premium <strong>playing cards</strong> and <strong>educational flash cards</strong> for domestic and international markets. Our state-of-the-art facility in Sivakasi combines decades of craftsmanship with cutting-edge printing technology.</p>
-        <div class="about-stats">
-          <div class="stat-item">
-            <div class="stat-num">75+</div>
-            <div class="stat-label">Years Legacy</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">ISO</div>
-            <div class="stat-label">Certified</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">2</div>
-            <div class="stat-label">Production Plants</div>
-          </div>
-        </div>
+    <div class="export-grid">
+      <div class="export-card reveal">
+        <h4><svg class="icon-svg"><use href="#i-globe"/></svg> North America</h4>
+        <p>Private-label playing cards and promotional decks for USA &amp; Canada importers, game publishers, and corporate gifting brands.</p>
       </div>
-      
-      <div class="about-visual reveal">
-        <div class="card-stack">
-          <div class="card">
-            <div class="card-inner">
-              <div class="suit">♠</div>
-              <h4 style="color:var(--gold-light)">Premium Quality</h4>
-              <p style="color:rgba(255,255,255,0.6)">German-grade card stock</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-inner">
-              <div class="suit">♥</div>
-              <h4 style="color:var(--gold-light)">Custom Designs</h4>
-              <p style="color:rgba(255,255,255,0.6)">Full CMYK color printing</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-inner">
-              <div class="suit">♦</div>
-              <h4>Global Export</h4>
-              <p>Shipped worldwide since 1967</p>
-            </div>
-          </div>
-        </div>
+      <div class="export-card reveal">
+        <h4><svg class="icon-svg"><use href="#i-globe"/></svg> Europe &amp; UK</h4>
+        <p>Custom card manufacturing for European and UK distributors, with support for your market's labelling and documentation needs.</p>
+      </div>
+      <div class="export-card reveal">
+        <h4><svg class="icon-svg"><use href="#i-globe"/></svg> Middle East &amp; GCC</h4>
+        <p>Longstanding export relationships supplying playing cards and flash cards across the Gulf region.</p>
+      </div>
+      <div class="export-card reveal">
+        <h4><svg class="icon-svg"><use href="#i-globe"/></svg> Asia Pacific</h4>
+        <p>Flash cards and game components for ed-tech publishers and toy brands across Southeast Asia.</p>
       </div>
     </div>
-  </section>
+    <div class="export-badges reveal">
+      <div class="export-badge"><svg class="icon-svg"><use href="#i-shield"/></svg> ISO 9001:2015 Certified</div>
+      <div class="export-badge"><svg class="icon-svg"><use href="#i-factory"/></svg> 2 Export-Ready Plants</div>
+      <div class="export-badge"><svg class="icon-svg"><use href="#i-leaf"/></svg> 180kW Solar-Powered Facility</div>
+      <div class="export-badge"><svg class="icon-svg"><use href="#i-container"/></svg> Full Export Documentation Support</div>
+    </div>
+  </div>
+</section>
 
-  <!-- Products -->
-  <section class="products" id="products">
-    <div class="section-header reveal">
-      <h2>Our Products</h2>
-      <div class="gold-line"></div>
-      <p>From custom playing cards to educational flash cards — every deck is printed to perfection.</p>
-    </div>
-    
-    <div class="products-grid">
-      <div class="product-card reveal">
-        <div class="product-img">
-          <span class="icon">🃏</span>
-        </div>
-        <div class="product-info">
-          <h3>Custom Playing Cards</h3>
-          <p>Premium poker-size and bridge-size playing cards with custom artwork, gold foil stamping, linen finish, and plastic coating options.</p>
-          <span class="product-tag">B2B / Wholesale</span>
-        </div>
-      </div>
-      
-      <div class="product-card reveal">
-        <div class="product-img">
-          <span class="icon">📚</span>
-        </div>
-        <div class="product-info">
-          <h3>Educational Flash Cards</h3>
-          <p>High-quality learning cards for schools, publishers, and ed-tech companies. Available in custom sizes with ring holes and packaging.</p>
-          <span class="product-tag">Education</span>
-        </div>
-      </div>
-      
-      <div class="product-card reveal">
-        <div class="product-img">
-          <span class="icon">🎴</span>
-        </div>
-        <div class="product-info">
-          <h3>Trading & Game Cards</h3>
-          <p>Custom TCG cards, oracle decks, tarot cards, and board game components with specialty finishes and rigid box packaging.</p>
-          <span class="product-tag">Gaming</span>
-        </div>
-      </div>
-      
-      <div class="product-card reveal">
-        <div class="product-img">
-          <span class="icon">🎁</span>
-        </div>
-        <div class="product-info">
-          <h3>Promotional Card Decks</h3>
-          <p>Branded playing cards for corporate gifting, hotels, casinos, and marketing campaigns with custom tuck boxes.</p>
-          <span class="product-tag">Corporate</span>
-        </div>
-      </div>
-      
-      <div class="product-card reveal">
-        <div class="product-img">
-          <span class="icon">👶</span>
-        </div>
-        <div class="product-info">
-          <h3>Children's Learning Cards</h3>
-          <p>Colorful, durable flash cards for early learning — alphabets, numbers, animals, and more with rounded corners for safety.</p>
-          <span class="product-tag">Kids</span>
-        </div>
-      </div>
-      
-      <div class="product-card reveal">
-        <div class="product-img">
-          <span class="icon">📦</span>
-        </div>
-        <div class="product-info">
-          <h3>Custom Packaging</h3>
-          <p>Premium tuck boxes, rigid game boxes, foil wraps, and shrink packaging to complete your card product line.</p>
-          <span class="product-tag">Packaging</span>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- Process -->
+<section class="process" id="process">
+  <div class="section-header reveal">
+    <span class="eyebrow">How We Work</span>
+    <h2>How We Work</h2>
+    <div class="gold-line"></div>
+    <p>From your artwork to finished product — a seamless, transparent process.</p>
+  </div>
 
-  <!-- Why Choose Us -->
-  <section class="why-us" id="why-us">
-    <div class="section-header reveal">
-      <h2>Why Choose The Orient</h2>
-      <div class="gold-line"></div>
-      <p>Decades of trust, modern infrastructure, and an unwavering commitment to quality.</p>
-    </div>
-    
-    <div class="features-grid">
-      <div class="feature-box reveal">
-        <div class="feature-icon">🏭</div>
-        <h3>State-of-the-Art Plant</h3>
-        <p>Two fully equipped production facilities in Sivakasi with automatic cutting, folding, and packaging machines.</p>
-      </div>
-      
-      <div class="feature-box reveal">
-        <div class="feature-icon">✅</div>
-        <h3>ISO Certified</h3>
-        <p>ISO 9001:2015 certified with strict quality control at every stage of production.</p>
-      </div>
-      
-      <div class="feature-box reveal">
-        <div class="feature-icon">🌍</div>
-        <h3>Global Export Ready</h3>
-        <p>Decades of export experience to USA, Europe, Middle East, and Southeast Asia.</p>
-      </div>
-      
-      <div class="feature-box reveal">
-        <div class="feature-icon">⚡</div>
-        <h3>Fast Turnaround</h3>
-        <p>Quick production cycles with dedicated project managers from artwork to delivery.</p>
-      </div>
-      
-      <div class="feature-box reveal">
-        <div class="feature-icon">🎨</div>
-        <h3>Custom Everything</h3>
-        <p>Any size, any finish, any quantity. From 300gsm to 350gsm, matte to gloss, round corners to custom shapes.</p>
-      </div>
-      
-      <div class="feature-box reveal">
-        <div class="feature-icon">♻️</div>
-        <h3>Sustainable Printing</h3>
-        <p>180 KW solar power plant installed in 2025. Eco-conscious manufacturing with reduced carbon footprint.</p>
-      </div>
-    </div>
-  </section>
+  <div class="process-steps">
+    <div class="step reveal"><div class="step-num">1</div><h4>Share Your Artwork</h4><p>Send us your designs or brief. Our pre-press team reviews files for print readiness.</p></div>
+    <div class="step reveal"><div class="step-num">2</div><h4>Get a Quote</h4><p>Receive a detailed quotation based on specifications, quantity, and delivery timeline.</p></div>
+    <div class="step reveal"><div class="step-num">3</div><h4>Print Proof</h4><p>We create a digital or physical proof for your approval before full production.</p></div>
+    <div class="step reveal"><div class="step-num">4</div><h4>Production</h4><p>Your cards go into production with real-time quality checks at every stage.</p></div>
+    <div class="step reveal"><div class="step-num">5</div><h4>Delivery</h4><p>Securely packed and shipped to your doorstep — anywhere in the world.</p></div>
+  </div>
+</section>
 
-  <!-- Process -->
-  <section class="process" id="process">
-    <div class="section-header reveal">
-      <h2>How We Work</h2>
-      <div class="gold-line"></div>
-      <p>From your artwork to finished product — a seamless, transparent process.</p>
+<!-- FAQ (NEW) -->
+<section class="faq" id="faq">
+  <div class="section-header reveal">
+    <span class="eyebrow">Common Questions</span>
+    <h2>Frequently Asked Questions</h2>
+    <div class="gold-line"></div>
+    <p>Answers for international buyers evaluating a custom playing card or flash card manufacturer.</p>
+  </div>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <button class="faq-q">Do you export playing cards and flash cards to the USA, UK and Europe?<svg class="icon-svg"><use href="#i-bolt"/></svg></button>
+      <div class="faq-a"><p>Yes. We have been exporting playing cards and related print products since 1967, with decades of experience shipping to the USA, Europe, the UK, the Middle East and Southeast Asia. Our team handles export documentation end to end.</p></div>
     </div>
-    
-    <div class="process-steps">
-      <div class="step reveal">
-        <div class="step-num">1</div>
-        <h4>Share Your Artwork</h4>
-        <p>Send us your designs or brief. Our pre-press team reviews files for print readiness.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">2</div>
-        <h4>Get a Quote</h4>
-        <p>Receive a detailed quotation based on specifications, quantity, and delivery timeline.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">3</div>
-        <h4>Print Proof</h4>
-        <p>We create a digital or physical proof for your approval before full production.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">4</div>
-        <h4>Production</h4>
-        <p>Your cards go into production with real-time quality checks at every stage.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">5</div>
-        <h4>Delivery</h4>
-        <p>Securely packed and shipped to your doorstep — anywhere in the world.</p>
-      </div>
+    <div class="faq-item">
+      <button class="faq-q">What is your minimum order quantity (MOQ) for custom playing cards?<svg class="icon-svg"><use href="#i-bolt"/></svg></button>
+      <div class="faq-a"><p>MOQ varies by product, card stock and finish. Share your specifications and target quantity and we will come back with a tailored quotation.</p></div>
     </div>
-  </section>
+    <div class="faq-item">
+      <button class="faq-q">Can you manufacture fully custom, private-label playing cards with our own artwork?<svg class="icon-svg"><use href="#i-bolt"/></svg></button>
+      <div class="faq-a"><p>Yes. We print full CMYK custom artwork on poker-size or bridge-size stock, with options such as gold foil stamping, linen finish, plastic coating and custom tuck-box or rigid-box packaging.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you provide a proof before full production?<svg class="icon-svg"><use href="#i-bolt"/></svg></button>
+      <div class="faq-a"><p>Yes. Every order goes through a digital or physical print proof for your approval before we begin full production, so you see exactly what you are getting.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Are your children's flash cards safe for international markets?<svg class="icon-svg"><use href="#i-bolt"/></svg></button>
+      <div class="faq-a"><p>Our children's flash cards are produced on durable, non-toxic card stock with rounded safety corners. If your market requires a specific toy-safety standard (such as EN71 for Europe or ASTM F963 for the USA), tell us when you enquire and we will confirm what we can support for that order.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is The Orient Industries ISO certified?<svg class="icon-svg"><use href="#i-bolt"/></svg></button>
+      <div class="faq-a"><p>Yes, we are ISO 9001:2015 certified, with quality checks at every stage of production across our two Sivakasi manufacturing plants.</p></div>
+    </div>
+  </div>
+</section>
 
-  <!-- Contact -->
-  <section class="contact" id="contact">
-    <div class="section-header reveal">
-      <h2>Get In Touch</h2>
-      <div class="gold-line"></div>
-      <p>Ready to print your next deck? Reach out for custom quotations, sample requests, or to discuss your project.</p>
-    </div>
-    
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <h3>Contact Information</h3>
-        <p>We'd love to hear from you. Whether you're looking for a custom quote, samples, or just want to learn more about our capabilities — our team is here to help.</p>
-        
-        <div class="contact-detail">
-          <div class="icon">📍</div>
-          <div class="info">
-            <h4>Address</h4>
-            <span>414 Mundaga Nadar Street,<br>Opposite to State Bank Town Branch,<br>Sivakasi, Tamil Nadu — 626123, India</span>
-          </div>
-        </div>
-        
-        <div class="contact-detail">
-          <div class="icon">📧</div>
-          <div class="info">
-            <h4>Email</h4>
-            <a href="mailto:playingcards@theorient.in">playingcards@theorient.in</a>
-          </div>
-        </div>
-        
-        <div class="contact-detail">
-          <div class="icon">📱</div>
-          <div class="info">
-            <h4>Mobile</h4>
-            <a href="tel:+919443220449">+91 94432 20449</a>
-          </div>
-        </div>
-        
-        <div class="contact-detail">
-          <div class="icon">☎️</div>
-          <div class="info">
-            <h4>Landline</h4>
-            <a href="tel:+914562225626">04562-225626</a>
-          </div>
-        </div>
-        
-        <div class="contact-detail">
-          <div class="icon">🏢</div>
-          <div class="info">
-            <h4>Group Company</h4>
-            <a href="https://www.theorient.in" target="_blank">Orient Color Art Printers Pvt. Ltd.</a>
-          </div>
-        </div>
-      </div>
-      
-      <div class="contact-form reveal">
-        <h3>Request a Quote</h3>
-        <form action="mailto:playingcards@theorient.in" method="post" enctype="text/plain">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Your Name</label>
-              <input type="text" id="name" name="name" placeholder="John Doe" required>
-            </div>
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="john@company.com" required>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
-            </div>
-            <div class="form-group">
-              <label for="product">Product Type</label>
-              <select id="product" name="product">
-                <option value="">Select a product</option>
-                <option value="playing-cards">Custom Playing Cards</option>
-                <option value="flash-cards">Educational Flash Cards</option>
-                <option value="game-cards">Trading / Game Cards</option>
-                <option value="promotional">Promotional Decks</option>
-                <option value="children">Children's Learning Cards</option>
-                <option value="packaging">Custom Packaging</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="quantity">Estimated Quantity</label>
-            <input type="text" id="quantity" name="quantity" placeholder="e.g. 5,000 decks">
-          </div>
-          <div class="form-group">
-            <label for="message">Project Details</label>
-            <textarea id="message" name="message" placeholder="Tell us about your project — size, finish, artwork status, timeline..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%">Send Quote Request</button>
-        </form>
-      </div>
-    </div>
-  </section>
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="section-header reveal">
+    <span class="eyebrow">Let's Talk</span>
+    <h2>Get In Touch</h2>
+    <div class="gold-line"></div>
+    <p>Ready to print your next deck? Reach out for custom quotations, sample requests, or to discuss your export project.</p>
+  </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <h3>THE ORIENT INDUSTRIES</h3>
-        <p>A sister concern of Orient Color Art Printers Pvt. Ltd.<br>Premium playing cards and flash cards manufacturer based in Sivakasi, Tamil Nadu, India.</p>
-        <p style="font-size:0.85rem; color:rgba(255,255,255,0.4); margin-top:1rem;">
-          📍 414 Mundaga Nadar Street, Opposite State Bank Town Branch,<br>Sivakasi, Tamil Nadu — 626123<br>
-          📧 playingcards@theorient.in<br>
-          📱 +91 94432 20449 | ☎️ 04562-225626
-        </p>
-      </div>
-      <div class="footer-col">
-        <h4>Products</h4>
-        <ul>
-          <li><a href="#products">Playing Cards</a></li>
-          <li><a href="#products">Flash Cards</a></li>
-          <li><a href="#products">Game Cards</a></li>
-          <li><a href="#products">Custom Packaging</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#process">Our Process</a></li>
-          <li><a href="https://www.theorient.in" target="_blank">The Orient Group</a></li>
-          <li><a href="#">Careers</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:playingcards@theorient.in">playingcards@theorient.in</a></li>
-          <li><a href="tel:+919443220449">+91 94432 20449</a></li>
-          <li><a href="tel:+914562225626">04562-225626</a></li>
-          <li><a href="#contact">Sivakasi, Tamil Nadu</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      © 2026 The Orient Industries. A sister concern of Orient Color Art Printers Pvt. Ltd. All rights reserved.
-    </div>
-  </footer>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Contact Information</h3>
+      <p>We'd love to hear from you. Whether you're looking for a custom quote, samples, or just want to learn more about our capabilities — our team is here to help.</p>
 
-  <script>
-    // Navbar scroll effect
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
+      <div class="contact-detail">
+        <div class="icon"><svg class="icon-svg"><use href="#i-pin"/></svg></div>
+        <div class="info"><h4>Address</h4><span>414 Mundaga Nadar Street,<br>Opposite to State Bank Town Branch,<br>Sivakasi, Tamil Nadu — 626123, India</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon"><svg class="icon-svg"><use href="#i-mail"/></svg></div>
+        <div class="info"><h4>Email</h4><a href="mailto:playingcards@theorient.in">playingcards@theorient.in</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon"><svg class="icon-svg"><use href="#i-mobile"/></svg></div>
+        <div class="info"><h4>Mobile</h4><a href="tel:+919443220449">+91 94432 20449</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon"><svg class="icon-svg"><use href="#i-landline"/></svg></div>
+        <div class="info"><h4>Landline</h4><a href="tel:+914562225626">04562-225626</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon"><svg class="icon-svg"><use href="#i-building"/></svg></div>
+        <div class="info"><h4>Group Company</h4><a href="https://www.theorient.in" target="_blank" rel="noopener">Orient Color Art Printers Pvt. Ltd.</a></div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Request a Quote</h3>
+      <form action="mailto:playingcards@theorient.in" method="post" enctype="text/plain">
+        <div class="form-row">
+          <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" name="name" placeholder="John Doe" required></div>
+          <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="john@company.com" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567"></div>
+          <div class="form-group"><label for="product">Product Type</label>
+            <select id="product" name="product">
+              <option value="">Select a product</option>
+              <option value="playing-cards">Custom Playing Cards</option>
+              <option value="flash-cards">Educational Flash Cards</option>
+              <option value="game-cards">Trading / Game Cards</option>
+              <option value="promotional">Promotional Decks</option>
+              <option value="children">Children's Learning Cards</option>
+              <option value="packaging">Custom Packaging</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label for="quantity">Estimated Quantity</label><input type="text" id="quantity" name="quantity" placeholder="e.g. 5,000 decks"></div>
+        <div class="form-group"><label for="message">Project Details</label><textarea id="message" name="message" placeholder="Tell us about your project — size, finish, artwork status, destination country, timeline..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Send Quote Request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>THE ORIENT INDUSTRIES</h3>
+      <p>A sister concern of Orient Color Art Printers Pvt. Ltd.<br>Premium playing cards and flash cards manufacturer based in Sivakasi, Tamil Nadu, India — exporting to the USA, Europe and the UK.</p>
+      <div class="footer-contact-line"><svg class="icon-svg"><use href="#i-pin"/></svg> 414 Mundaga Nadar Street, Opposite State Bank Town Branch, Sivakasi, Tamil Nadu — 626123</div>
+      <div class="footer-contact-line"><svg class="icon-svg"><use href="#i-mail"/></svg> <a href="mailto:playingcards@theorient.in">playingcards@theorient.in</a></div>
+      <div class="footer-contact-line"><svg class="icon-svg"><use href="#i-mobile"/></svg> <a href="tel:+919443220449">+91 94432 20449</a> &nbsp;|&nbsp; <svg class="icon-svg"><use href="#i-landline"/></svg> <a href="tel:+914562225626">04562-225626</a></div>
+    </div>
+    <div class="footer-col"><h4>Products</h4><ul>
+      <li><a href="#products">Playing Cards</a></li><li><a href="#products">Flash Cards</a></li>
+      <li><a href="#products">Game Cards</a></li><li><a href="#products">Custom Packaging</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="#about">About Us</a></li><li><a href="#export">Export</a></li>
+      <li><a href="#process">Our Process</a></li><li><a href="https://www.theorient.in" target="_blank" rel="noopener">The Orient Group</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="mailto:playingcards@theorient.in">playingcards@theorient.in</a></li>
+      <li><a href="tel:+919443220449">+91 94432 20449</a></li>
+      <li><a href="tel:+914562225626">04562-225626</a></li>
+      <li><a href="#contact">Sivakasi, Tamil Nadu</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">© 2026 The Orient Industries. A sister concern of Orient Color Art Printers Pvt. Ltd. All rights reserved.</div>
+</footer>
+
+<a class="float-chat" href="https://wa.me/919443220449" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg class="icon-svg"><use href="#i-chat"/></svg>
+</a>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const burger = document.getElementById('navBurger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, { threshold: 0.1 });
-    
-    reveals.forEach(el => revealObserver.observe(el));
-    
-    // Smooth scroll for nav links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
+  });
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; });
+      if (!isOpen) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
     });
-  </script>
+  });
+</script>
 </body>
 </html>
